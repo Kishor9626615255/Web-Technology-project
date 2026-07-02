@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABC Training Institute - Student Registration</title>
+<style>
+  :root{
+    --primary:#4f46e5;
+    --primary-dark:#3730a3;
+    --accent:#06b6d4;
+    --bg:#f3f4f6;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --danger:#ef4444;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  header{
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    color:#fff;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+  }
+  header h1{font-size:1.8rem;letter-spacing:1px;}
+  header p{opacity:.9;font-size:.95rem;margin-top:4px;}
+
+  nav{
+    background:var(--primary-dark);
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  nav a{
+    color:#fff;
+    text-decoration:none;
+    padding:14px 20px;
+    font-weight:500;
+    transition:background .25s;
+  }
+  nav a:hover{background:rgba(255,255,255,.15);}
+
+  main{
+    max-width:1000px;
+    margin:30px auto;
+    padding:0 16px;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+    padding:28px;
+    margin-bottom:30px;
+  }
+  .card h2{
+    margin-bottom:20px;
+    color:var(--primary-dark);
+    border-bottom:3px solid var(--accent);
+    display:inline-block;
+    padding-bottom:6px;
+  }
+
+  form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px 24px;
+  }
+  .full-width{grid-column:1 / -1;}
+
+  .field{display:flex;flex-direction:column;gap:6px;}
+  label{font-weight:600;font-size:.9rem;color:var(--text);}
+  input[type=text],
+  input[type=email],
+  input[type=tel],
+  input[type=date],
+  select,
+  textarea{
+    padding:10px 12px;
+    border:1.5px solid #d1d5db;
+    border-radius:8px;
+    font-size:.95rem;
+    transition:border-color .2s, box-shadow .2s;
+    background:#fff;
+    color:var(--text);
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none;
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(79,70,229,.15);
+  }
+  textarea{resize:vertical;min-height:70px;}
+
+  .error-msg{
+    color:var(--danger);
+    font-size:.78rem;
+    min-height:14px;
+  }
+  .invalid{border-color:var(--danger) !important;}
+
+  .radio-group,.checkbox-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    align-items:center;
+  }
+  .radio-group label,.checkbox-group label{
+    font-weight:400;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+  }
+
+  .btn-row{
+    grid-column:1 / -1;
+    display:flex;
+    gap:14px;
+    margin-top:10px;
+  }
+  button{
+    border:none;
+    padding:12px 28px;
+    border-radius:8px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:transform .15s, box-shadow .15s, background .2s;
+  }
+  .btn-submit{background:var(--primary);color:#fff;}
+  .btn-submit:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 6px 14px rgba(79,70,229,.35);}
+  .btn-reset{background:#e5e7eb;color:var(--text);}
+  .btn-reset:hover{background:#d1d5db;transform:translateY(-2px);}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+  }
+  thead{background:var(--primary);color:#fff;}
+  th,td{
+    padding:10px 12px;
+    text-align:left;
+    border-bottom:1px solid #e5e7eb;
+    font-size:.92rem;
+  }
+  tbody tr:hover{background:#f9fafb;}
+  tbody tr:nth-child(even){background:#f8fafc;}
+  #emptyMsg{color:var(--muted);font-style:italic;padding:10px 0;}
+
+  footer{
+    background:var(--primary-dark);
+    color:#fff;
+    text-align:center;
+    padding:16px;
+    margin-top:40px;
+    font-size:.85rem;
+  }
+
+  @media(max-width:700px){
+    form{grid-template-columns:1fr;}
+    header h1{font-size:1.4rem;}
+    table{font-size:.8rem;}
+    th,td{padding:8px 6px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ABC Training Institute</h1>
+  <p>Empowering Careers Through Quality Education</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#courses">Courses</a>
+  <a href="#register">Register</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section class="card" id="register">
+    <h2>Student Registration Form</h2>
+    <form id="regForm" novalidate>
+
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your full name">
+        <span class="error-msg" id="err-fullName"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="example@mail.com">
+        <span class="error-msg" id="err-email"></span>
+      </div>
+
+      <div class="field">
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" id="mobile" placeholder="10 digit mobile number" maxlength="10">
+        <span class="error-msg" id="err-mobile"></span>
+      </div>
+
+      <div class="field">
+        <label>Gender</label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" value="Male"> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+        <span class="error-msg" id="err-gender"></span>
+      </div>
+
+      <div class="field">
+        <label for="department">Department</label>
+        <select id="department">
+          <option value="">-- Select Department --</option>
+          <option value="CSE">CSE</option>
+          <option value="IT">IT</option>
+          <option value="ECE">ECE</option>
+          <option value="EEE">EEE</option>
+          <option value="MECH">MECH</option>
+          <option value="CIVIL">CIVIL</option>
+        </select>
+        <span class="error-msg" id="err-department"></span>
+      </div>
+
+      <div class="field">
+        <label for="course">Course</label>
+        <select id="course">
+          <option value="">-- Select Course --</option>
+          <option value="Web Development">Web Development</option>
+          <option value="AI & Machine Learning">AI & Machine Learning</option>
+          <option value="Cyber Security">Cyber Security</option>
+          <option value="Data Science">Data Science</option>
+          <option value="Cloud Computing">Cloud Computing</option>
+        </select>
+        <span class="error-msg" id="err-course"></span>
+      </div>
+
+      <div class="field full-width">
+        <label>Skills</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+          <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+          <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+          <label><input type="checkbox" name="skills" value="Java"> Java</label>
+          <label><input type="checkbox" name="skills" value="Python"> Python</label>
+          <label><input type="checkbox" name="skills" value="SQL"> SQL</label>
+        </div>
+        <span class="error-msg" id="err-skills"></span>
+      </div>
+
+      <div class="field">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob">
+        <span class="error-msg" id="err-dob"></span>
+      </div>
+
+      <div class="field full-width">
+        <label for="address">Address</label>
+        <textarea id="address" placeholder="Enter your address"></textarea>
+        <span class="error-msg" id="err-address"></span>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn-submit">Submit</button>
+        <button type="reset" class="btn-reset" id="resetBtn">Reset</button>
+      </div>
+
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Registered Students</h2>
+    <table id="studentTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Gender</th>
+          <th>Department</th>
+          <th>Course</th>
+          <th>Skills</th>
+          <th>DOB</th>
+          <th>Address</th>
+        </tr>
+      </thead>
+      <tbody id="studentBody"></tbody>
+    </table>
+    <p id="emptyMsg">No students registered yet.</p>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 ABC Training Institute. All Rights Reserved.
+</footer>
+
+<script>
+  const form = document.getElementById('regForm');
+  const studentBody = document.getElementById('studentBody');
+  const emptyMsg = document.getElementById('emptyMsg');
+  let studentCount = 0;
+
+  function setError(id, message){
+    const el = document.getElementById('err-' + id);
+    if(el) el.textContent = message;
+  }
+
+  function clearErrors(){
+    document.querySelectorAll('.error-msg').forEach(e => e.textContent = '');
+    document.querySelectorAll('.invalid').forEach(e => e.classList.remove('invalid'));
+  }
+
+  function markInvalid(inputEl){
+    if(inputEl) inputEl.classList.add('invalid');
+  }
+
+  function calculateAge(dobStr){
+    const dob = new Date(dobStr);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if(m < 0 || (m === 0 && today.getDate() < dob.getDate())){
+      age--;
+    }
+    return age;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearErrors();
+    let valid = true;
+
+    const fullName = document.getElementById('fullName');
+    const email = document.getElementById('email');
+    const mobile = document.getElementById('mobile');
+    const department = document.getElementById('department');
+    const course = document.getElementById('course');
+    const dob = document.getElementById('dob');
+    const address = document.getElementById('address');
+    const genderInput = document.querySelector('input[name="gender"]:checked');
+    const skillInputs = document.querySelectorAll('input[name="skills"]:checked');
+
+    // Full Name
+    if(!fullName.value.trim()){
+      setError('fullName', 'Full name is required.');
+      markInvalid(fullName);
+      valid = false;
+    }
+
+    // Email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!email.value.trim()){
+      setError('email', 'Email is required.');
+      markInvalid(email);
+      valid = false;
+    } else if(!emailPattern.test(email.value.trim())){
+      setError('email', 'Enter a valid email address.');
+      markInvalid(email);
+      valid = false;
+    }
+
+    // Mobile
+    const mobilePattern = /^[0-9]{10}$/;
+    if(!mobile.value.trim()){
+      setError('mobile', 'Mobile number is required.');
+      markInvalid(mobile);
+      valid = false;
+    } else if(!mobilePattern.test(mobile.value.trim())){
+      setError('mobile', 'Enter a valid 10 digit mobile number.');
+      markInvalid(mobile);
+      valid = false;
+    }
+
+    // Gender
+    if(!genderInput){
+      setError('gender', 'Please select a gender.');
+      valid = false;
+    }
+
+    // Department
+    if(!department.value){
+      setError('department', 'Please select a department.');
+      markInvalid(department);
+      valid = false;
+    }
+
+    // Course
+    if(!course.value){
+      setError('course', 'Please select a course.');
+      markInvalid(course);
+      valid = false;
+    }
+
+    // Skills
+    if(skillInputs.length === 0){
+      setError('skills', 'Select at least one skill.');
+      valid = false;
+    }
+
+    // DOB + Age
+    if(!dob.value){
+      setError('dob', 'Date of birth is required.');
+      markInvalid(dob);
+      valid = false;
+    } else {
+      const age = calculateAge(dob.value);
+      if(age < 18){
+        setError('dob', 'Age must be greater than 18.');
+        markInvalid(dob);
+        valid = false;
+      }
+    }
+
+    // Address
+    if(!address.value.trim()){
+      setError('address', 'Address is required.');
+      markInvalid(address);
+      valid = false;
+    }
+
+    if(!valid) return;
+
+    // Build row
+    studentCount++;
+    const skillsText = Array.from(skillInputs).map(s => s.value).join(', ');
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${studentCount}</td>
+      <td>${fullName.value.trim()}</td>
+      <td>${email.value.trim()}</td>
+      <td>${mobile.value.trim()}</td>
+      <td>${genderInput.value}</td>
+      <td>${department.value}</td>
+      <td>${course.value}</td>
+      <td>${skillsText}</td>
+      <td>${dob.value}</td>
+      <td>${address.value.trim()}</td>
+    `;
+    studentBody.appendChild(row);
+    emptyMsg.style.display = 'none';
+
+    form.reset();
+    clearErrors();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    clearErrors();
+  });
+</script>
+
+</body>
+</html>
